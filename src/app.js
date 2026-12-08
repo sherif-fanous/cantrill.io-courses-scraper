@@ -11,7 +11,7 @@ const { scrapeCourse } = require('./lib/scraper');
 
 const { version } = require('./package.json');
 
-const DEBUG = process.env.DEBUG || false;
+const DEBUG = process.env.DEBUG === 'true';
 
 const eta = new Eta({ autoTrim: false });
 

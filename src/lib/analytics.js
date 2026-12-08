@@ -2,7 +2,7 @@ const FuzzySet = require('fuzzyset');
 
 const { readFile } = require('./files');
 
-const DEBUG = process.env.DEBUG || false;
+const DEBUG = process.env.DEBUG === 'true';
 const DURATION_VARIANCE_PERCENTAGE = Number.parseFloat(process.env.DURATION_VARIANCE_PERCENTAGE);
 const FUZZY_SET_MINIMUM_SCORE_MATCH = Number.parseFloat(process.env.FUZZY_SET_MINIMUM_SCORE_MATCH);
 
