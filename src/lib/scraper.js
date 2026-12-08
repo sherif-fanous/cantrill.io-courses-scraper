@@ -82,10 +82,11 @@ exports.scrapeCourse = async (course) => {
       let lectureDurationSeconds = 0;
 
       const lectureTitleWithDuration = extractLectureTitleWithDuration(sectionItemLi);
-      const durationMatch = lectureTitleWithDuration.match(/(\d+):(\d+)/);
+      const durationMatch = lectureTitleWithDuration.match(/\((?:(\d+):)?(\d+):(\d+)\)$/);
 
       if (durationMatch !== null) {
-        lectureDurationSeconds = parseInt(durationMatch[1]) * 60 + parseInt(durationMatch[2]);
+        lectureDurationSeconds =
+          parseInt(durationMatch[1] || 0) * 3600 + parseInt(durationMatch[2]) * 60 + parseInt(durationMatch[3]);
 
         if (lectureTitleWithDuration.search(/demo/iu) !== -1) {
           courseDemoCount++;
@@ -145,7 +146,7 @@ exports.scrapeCourse = async (course) => {
         .replace(/\[.*?\]/gi, '')
         .replace(/\s+/gi, ' ')
         .replace(/^\s+-/, '')
-        .replace(/\(\d+:\d+\)$/, '')
+        .replace(/\((?:\d+:)?\d+:\d+\)$/, '')
         .toLowerCase()
         .trim()}`;
       let uniqueLectureKey = lectureKey;
