@@ -26,6 +26,3 @@ Requires the AWS CLI and AWS SAM CLI.
 cp .deploy.env.example .deploy.env   # once; fill in AWS profile/region
 ./deploy.sh Dev                      # or Prod
 ```
-
-The Lambda reads `config_files/*.json` and `templates/*` from the website S3
-bucket, so `deploy.sh` syncs those along with the code.

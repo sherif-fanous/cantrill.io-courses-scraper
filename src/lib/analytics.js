@@ -1,13 +1,10 @@
 const FuzzySet = require('fuzzyset');
 
-const { getS3Object } = require('./s3');
+const { readFile } = require('./files');
 
 const DEBUG = process.env.DEBUG || false;
 const DURATION_VARIANCE_PERCENTAGE = Number.parseFloat(process.env.DURATION_VARIANCE_PERCENTAGE);
-const FORCED_MATCHES_S3_KEY = process.env.FORCED_MATCHES_S3_KEY;
-const FUZZY_SET_INVALID_MATCHES_S3_KEY = process.env.FUZZY_SET_INVALID_MATCHES_S3_KEY;
 const FUZZY_SET_MINIMUM_SCORE_MATCH = Number.parseFloat(process.env.FUZZY_SET_MINIMUM_SCORE_MATCH);
-const SKIPPED_MATCHES_S3_KEY = process.env.SKIPPED_MATCHES_S3_KEY;
 
 const analyzeCourseSharedContent = (course, otherCourses, configuration) => {
   for (const otherCourse of otherCourses) {
@@ -123,7 +120,7 @@ const analyzeCourseSharedContent = (course, otherCourses, configuration) => {
 };
 
 const initializeConfiguration = async () => {
-  const forcedMatches = JSON.parse(await getS3Object(FORCED_MATCHES_S3_KEY));
+  const forcedMatches = JSON.parse(readFile('config_files/forced_matches.json'));
 
   for (const titleWithDuration of Object.keys(forcedMatches)) {
     forcedMatches[titleWithDuration.toLowerCase()] = forcedMatches[titleWithDuration].map(
@@ -148,8 +145,8 @@ const initializeConfiguration = async () => {
 
   return {
     forcedMatches: forcedMatches,
-    fuzzySetInvalidMatches: JSON.parse(await getS3Object(FUZZY_SET_INVALID_MATCHES_S3_KEY)),
-    skippedMatches: JSON.parse(await getS3Object(SKIPPED_MATCHES_S3_KEY))
+    fuzzySetInvalidMatches: JSON.parse(readFile('config_files/fuzzyset_invalid_matches.json')),
+    skippedMatches: JSON.parse(readFile('config_files/skipped_matches.json'))
   };
 };
 

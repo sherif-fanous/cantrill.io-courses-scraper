@@ -5,14 +5,13 @@ const zlib = require('zlib');
 const Eta = require('eta');
 
 const { analyzeCourses } = require('./lib/analytics');
-const { getS3Object, putS3Object } = require('./lib/s3');
+const { readFile } = require('./lib/files');
+const { putS3Object } = require('./lib/s3');
 const { scrapeCourse } = require('./lib/scraper');
 
 const { version } = require('./package.json');
 
-const COURSES = process.env.COURSES;
 const DEBUG = process.env.DEBUG || false;
-const TEMPLATES_S3_KEY = process.env.TEMPLATES_S3_KEY;
 
 Eta.configure({ autoTrim: false });
 
@@ -53,7 +52,7 @@ const renderGzipTemplates = async (templates, templateData) => {
   for (const templateKey of Object.keys(templates)) {
     const template = templates[templateKey];
 
-    template.renderedTemplate = Eta.render(await getS3Object(template.etaTemplate), templateData);
+    template.renderedTemplate = Eta.render(readFile(template.etaTemplate), templateData);
     template.gzippedRenderedTemplate = await util.promisify(zlib.gzip)(template.renderedTemplate);
 
     if (DEBUG) {
@@ -67,7 +66,7 @@ const renderGzipTemplates = async (templates, templateData) => {
 exports.lambdaHandler = async () => {
   const templateData = {
     lastUpdateDateTimeUTC: new Date().toUTCString(),
-    courses: JSON.parse(await getS3Object(COURSES)),
+    courses: JSON.parse(readFile('config_files/courses.json')),
     version: version
   };
 
@@ -77,7 +76,7 @@ exports.lambdaHandler = async () => {
     fs.writeFileSync('output/json/data.json', JSON.stringify(templateData, null, 2));
   }
 
-  const templates = JSON.parse(await getS3Object(TEMPLATES_S3_KEY));
+  const templates = JSON.parse(readFile('config_files/templates.json'));
 
   await renderGzipTemplates(templates, templateData);
   await putS3Objects(templates);

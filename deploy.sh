@@ -19,12 +19,6 @@ export AWS_PROFILE AWS_REGION
 STACK="CantrillCoursesScraperApp${ENV}"
 FUNCTION="CantrillCoursesScraper${ENV}"
 
-SITE_BUCKET="$(
-  aws cloudformation list-exports \
-    --query "Exports[?Name=='CantrillCoursesScraperS3BucketName${ENV}'].Value" \
-    --output text
-)"
-
 cd "$ROOT"
 
 sam build
@@ -36,11 +30,6 @@ sam deploy \
   --capabilities CAPABILITY_IAM \
   --parameter-overrides "Environment=$ENV" "AlarmEmail=$ALARM_EMAIL" \
   --no-fail-on-empty-changeset
-
-echo "Uploading config_files/ and templates/ to s3://$SITE_BUCKET"
-
-aws s3 sync "$ROOT/config_files" "s3://$SITE_BUCKET/config_files" --quiet
-aws s3 sync "$ROOT/templates" "s3://$SITE_BUCKET/templates" --quiet
 
 echo "Invoking $FUNCTION"
 
