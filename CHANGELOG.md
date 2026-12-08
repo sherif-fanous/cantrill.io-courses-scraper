@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.7.0 2026-12-08
+
+- **Bug Fix** Support Teachable's new `curriculum_v2` sales page layout
+  (associate courses were showing 0 lectures)
+- **Chore** Update associate courses: DVA-C03, new SAA-C03 URL, SysOps renamed
+  to CloudOps Engineer (SOA-C03)
+- **Chore** Upgrade Lambda runtime from nodejs14.x to nodejs22.x
+- **Chore** Add `deploy.sh` and deployment docs
+
 ## 2.6.1 2023-02-26
 
 - **Feature** Expose generated courses.json into the S3 bucket
@@ -17,10 +26,14 @@
 ## 2.4.0 2022-01-09
 
 - Replaced flexsearch with fuzzyset.js
-- **Feature** Added "FUZZY_SET_MINIMUM_SCORE_MATCH" environment variable to specify the minimum score required when trying to match lectures
-- **Feature** Added "FUZZY_SET_INVALID_MATCHES" environment variable to override some invalid lecture matches
-- **Feature** Added "LECTURES_SKIP_LIST" environment variable to specify lectures that should not be matched
-- **Feature** Updated the tooltip text of the mini icons to include the name of the matched lecture
+- **Feature** Added "FUZZY_SET_MINIMUM_SCORE_MATCH" environment variable to
+  specify the minimum score required when trying to match lectures
+- **Feature** Added "FUZZY_SET_INVALID_MATCHES" environment variable to override
+  some invalid lecture matches
+- **Feature** Added "LECTURES_SKIP_LIST" environment variable to specify
+  lectures that should not be matched
+- **Feature** Updated the tooltip text of the mini icons to include the name of
+  the matched lecture
 
 ## 2.3.0 2021-11-07
 
@@ -29,18 +42,22 @@
 
 ## 2.2.0 2021-10-03
 
-- **Bug Fix** Added lecture duration comparison even in case the lecture titles are identical
+- **Bug Fix** Added lecture duration comparison even in case the lecture titles
+  are identical
 - **Bug Fix** Improved logic used to generate the intersection in the chart
-- **Feature** Added "DURATION_VARIANCE_PERCENTAGE" environment variable to easily configure the allowed duration variance when trying to match lectures
+- **Feature** Added "DURATION_VARIANCE_PERCENTAGE" environment variable to
+  easily configure the allowed duration variance when trying to match lectures
 
 ## 2.1.0 2021-08-25
 
-- **Feature** Add more details to the tooltip description of the intersection area
+- **Feature** Add more details to the tooltip description of the intersection
+  area
 
 ## 2.0.0 2021-08-24
 
 - **Feature** UI/UX redesign
-- **Feature** Added mini icons next to lectures to signify that the lecture is shared with other courses
+- **Feature** Added mini icons next to lectures to signify that the lecture is
+  shared with other courses
 - **Feature** Added charts functionality
 - Code cleanup and refactoring
 
