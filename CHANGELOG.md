@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.9.0 2026-12-08
+
+- **Feature** Smarter fuzzy matching: compare titles without tags, punctuation
+  and generic words (AWS, Amazon, Architecture, 101, Refresher...), and accept a
+  lower score when durations are identical
+- **Feature** Match list entries by title, with an optional duration for
+  lectures that share a title
+- **Feature** Add `npm run review-matches` to compare matching changes against
+  the live site
+- **Bug Fix** Update the Security Specialty exam code to SCS-C02
+- **Chore** Replace the stale forced, invalid and skipped match entries
+- **Chore** Drop the unused `s3:GetObject` permission from the Lambda IAM policy
+
 ## 2.8.0 2026-12-08
 
 - **Feature** Email the error when a scheduled run fails
