@@ -59,6 +59,7 @@ echo "Updating stack $STACK"
 if aws cloudformation update-stack \
   --stack-name "$STACK" \
   --template-body "file://$TEMPLATE" \
+  --capabilities CAPABILITY_IAM \
   --parameters \
   ParameterKey=Environment,UsePreviousValue=true \
   ParameterKey=ScheduleExpression,UsePreviousValue=true \
