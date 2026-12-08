@@ -1,5 +1,4 @@
 const { S3Client, GetObjectCommand, PutObjectCommand } = require('@aws-sdk/client-s3');
-const { Response } = require('node-fetch');
 
 const AWS_REGION = process.env.AWS_REGION;
 const S3_BUCKET_NAME = process.env.S3_BUCKET_NAME;
@@ -13,9 +12,8 @@ exports.getS3Object = async (objectKey) => {
   });
 
   const getObjectCommandResponse = await s3Client.send(getObjectCommand);
-  const response = new Response(getObjectCommandResponse.Body);
 
-  return await response.text();
+  return await getObjectCommandResponse.Body.transformToString();
 };
 
 exports.putS3Object = async (objectKey, objectBody, contentType, contentEncoding) => {
