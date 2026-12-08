@@ -57,6 +57,10 @@ exports.scrapeCourse = async (course) => {
   const dom = await JSDOM.fromURL(course.url);
   const sectionDivs = Array.from(dom.window.document.querySelectorAll('.course-section, .block__curriculum__section'));
 
+  if (sectionDivs.length === 0) {
+    throw new Error(`No curriculum found for ${course.code} at ${course.url} (landed on ${dom.window.location.href})`);
+  }
+
   sectionDivs.forEach((sectionDiv) => {
     let sectionTheoryCount = 0;
     let sectionDemoCount = 0;

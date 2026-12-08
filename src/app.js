@@ -17,19 +17,9 @@ const TEMPLATES_S3_KEY = process.env.TEMPLATES_S3_KEY;
 Eta.configure({ autoTrim: false });
 
 const processCourses = async (courses) => {
-  const pendingPromises = [];
-
   console.log('Scraping courses');
 
-  for (const certificationLevel of Object.keys(courses)) {
-    for (const course of courses[certificationLevel]) {
-      pendingPromises.push(scrapeCourse(course));
-    }
-  }
-
-  for (const pendingPromise of pendingPromises) {
-    await pendingPromise;
-  }
+  await Promise.all(Object.values(courses).flat().map(scrapeCourse));
 
   console.log('Scraped courses');
 
@@ -75,32 +65,28 @@ const renderGzipTemplates = async (templates, templateData) => {
 };
 
 exports.lambdaHandler = async () => {
-  try {
-    const templateData = {
-      lastUpdateDateTimeUTC: new Date().toUTCString(),
-      courses: JSON.parse(await getS3Object(COURSES)),
-      version: version
-    };
+  const templateData = {
+    lastUpdateDateTimeUTC: new Date().toUTCString(),
+    courses: JSON.parse(await getS3Object(COURSES)),
+    version: version
+  };
 
-    await processCourses(templateData.courses);
+  await processCourses(templateData.courses);
 
-    if (DEBUG) {
-      fs.writeFileSync('output/json/data.json', JSON.stringify(templateData, null, 2));
-    }
-
-    const templates = JSON.parse(await getS3Object(TEMPLATES_S3_KEY));
-
-    await renderGzipTemplates(templates, templateData);
-    await putS3Objects(templates);
-    await putS3Object(
-      'courses.json',
-      await util.promisify(zlib.gzip)(JSON.stringify(templateData.courses, null, 2)),
-      'application/json',
-      'gzip'
-    );
-  } catch (err) {
-    console.log(err);
+  if (DEBUG) {
+    fs.writeFileSync('output/json/data.json', JSON.stringify(templateData, null, 2));
   }
+
+  const templates = JSON.parse(await getS3Object(TEMPLATES_S3_KEY));
+
+  await renderGzipTemplates(templates, templateData);
+  await putS3Objects(templates);
+  await putS3Object(
+    'courses.json',
+    await util.promisify(zlib.gzip)(JSON.stringify(templateData.courses, null, 2)),
+    'application/json',
+    'gzip'
+  );
 };
 
 (async () => {
