@@ -3,6 +3,10 @@ AWSTemplateFormatVersion: 2010-09-09
 Description: Template to create the Lambda & EventBridge resources required by the cantrill.io-courses-scraper Serverless Application
 
 Parameters:
+  AlarmEmail:
+    Description: Email address notified when the Lambda function fails
+    Type: String
+
   Environment:
     Description: Enter Dev or Prod. Default is Dev
     Type: String
@@ -17,6 +21,43 @@ Parameters:
     Default: cron(0 0,8,16 * * ? *)
 
 Resources:
+  CantrillCoursesScraperAlarmTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - Endpoint:
+            Ref: AlarmEmail
+          Protocol: email
+      TopicName:
+        Fn::Join:
+          - ""
+          - - CantrillCoursesScraperAlarm
+            - Ref: Environment
+
+  CantrillCoursesScraperErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmActions:
+        - Ref: CantrillCoursesScraperAlarmTopic
+      AlarmDescription: The cantrill.io courses scraper failed. Check its CloudWatch logs.
+      AlarmName:
+        Fn::Join:
+          - ""
+          - - CantrillCoursesScraperErrors
+            - Ref: Environment
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Dimensions:
+        - Name: FunctionName
+          Value:
+            Ref: CantrillCoursesScraperLambdaFunction
+      EvaluationPeriods: 1
+      MetricName: Errors
+      Namespace: AWS/Lambda
+      Period: 3600
+      Statistic: Sum
+      Threshold: 1
+      TreatMissingData: notBreaching
+
   CantrillCoursesScraperLambdaFunction:
     Type: AWS::Lambda::Function
     Properties:

@@ -14,6 +14,8 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 source "$ROOT/.deploy.env"
 export AWS_PROFILE AWS_REGION
 
+: "${ALARM_EMAIL:?Set ALARM_EMAIL in .deploy.env}"
+
 ARTIFACTS_BUCKET="cantrill.io-courses-scraper-cloudformation-artifacts"
 ZIP_KEY="cantrill.io-courses-scraper.zip"
 TEMPLATE="$ROOT/cloudformation/template.yaml"
@@ -60,6 +62,7 @@ if aws cloudformation update-stack \
   --parameters \
   ParameterKey=Environment,UsePreviousValue=true \
   ParameterKey=ScheduleExpression,UsePreviousValue=true \
+  "ParameterKey=AlarmEmail,ParameterValue=$ALARM_EMAIL" \
   >/dev/null 2>"$CFN_ERR"; then
   aws cloudformation wait stack-update-complete --stack-name "$STACK"
 elif ! grep -q "No updates are to be performed" "$CFN_ERR"; then
