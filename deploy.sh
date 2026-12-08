@@ -16,9 +16,6 @@ export AWS_PROFILE AWS_REGION
 
 : "${ALARM_EMAIL:?Set ALARM_EMAIL in .deploy.env}"
 
-ARTIFACTS_BUCKET="cantrill.io-courses-scraper-cloudformation-artifacts"
-ZIP_KEY="cantrill.io-courses-scraper.zip"
-TEMPLATE="$ROOT/cloudformation/template.yaml"
 STACK="CantrillCoursesScraperApp${ENV}"
 FUNCTION="CantrillCoursesScraper${ENV}"
 
@@ -28,58 +25,17 @@ SITE_BUCKET="$(
     --output text
 )"
 
-BUILD_DIR="$(mktemp -d)"
-ZIP_FILE="$BUILD_DIR.zip"
-CFN_ERR="$(mktemp)"
+cd "$ROOT"
 
-trap 'rm -rf "$BUILD_DIR" "$ZIP_FILE" "$CFN_ERR"' EXIT
+sam build
 
-echo "Building zip"
-
-rsync -a \
-  --exclude node_modules \
-  --exclude .eslintrc.json \
-  --exclude jsconfig.json \
-  --exclude .gitignore \
-  "$ROOT/src/" "$BUILD_DIR/"
-
-(
-  cd "$BUILD_DIR"
-  npm ci --omit=dev --silent
-  zip -qr "$ZIP_FILE" .
-)
-
-echo "Uploading artifacts"
-
-aws s3 cp "$ZIP_FILE" "s3://$ARTIFACTS_BUCKET/$ZIP_KEY" --quiet
-aws s3 cp "$TEMPLATE" "s3://$ARTIFACTS_BUCKET/template.yaml" --quiet
-
-echo "Updating stack $STACK"
-
-if aws cloudformation update-stack \
+sam deploy \
   --stack-name "$STACK" \
-  --template-body "file://$TEMPLATE" \
+  --s3-bucket cantrill.io-courses-scraper-sam-artifacts \
+  --s3-prefix "$ENV" \
   --capabilities CAPABILITY_IAM \
-  --parameters \
-  ParameterKey=Environment,UsePreviousValue=true \
-  ParameterKey=ScheduleExpression,UsePreviousValue=true \
-  "ParameterKey=AlarmEmail,ParameterValue=$ALARM_EMAIL" \
-  >/dev/null 2>"$CFN_ERR"; then
-  aws cloudformation wait stack-update-complete --stack-name "$STACK"
-elif ! grep -q "No updates are to be performed" "$CFN_ERR"; then
-  cat "$CFN_ERR" >&2
-  exit 1
-fi
-
-echo "Updating function code $FUNCTION"
-
-aws lambda update-function-code \
-  --function-name "$FUNCTION" \
-  --s3-bucket "$ARTIFACTS_BUCKET" \
-  --s3-key "$ZIP_KEY" \
-  >/dev/null
-
-aws lambda wait function-updated-v2 --function-name "$FUNCTION"
+  --parameter-overrides "Environment=$ENV" "AlarmEmail=$ALARM_EMAIL" \
+  --no-fail-on-empty-changeset
 
 echo "Uploading config_files/ and templates/ to s3://$SITE_BUCKET"
 

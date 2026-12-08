@@ -20,6 +20,8 @@ The solution is currently deployed and can be viewed by visting
 
 ## Deployment
 
+Requires the AWS CLI and AWS SAM CLI.
+
 ```sh
 cp .deploy.env.example .deploy.env   # once; fill in AWS profile/region
 ./deploy.sh Dev                      # or Prod
