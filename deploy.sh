@@ -95,13 +95,4 @@ aws lambda invoke \
   --output text \
   /dev/null
 
-if [[ "$ENV" == "Prod" && -n "${CLOUDFRONT_DISTRIBUTION_ID:-}" ]]; then
-  echo "Invalidating CloudFront"
-
-  AWS_REGION=us-east-1 aws cloudfront create-invalidation \
-    --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
-    --paths '/*' \
-    >/dev/null
-fi
-
 echo "Done"

@@ -24,7 +24,8 @@ exports.putS3Object = async (objectKey, objectBody, contentType, contentEncoding
     Key: objectKey,
     Body: objectBody,
     ContentType: contentType,
-    ContentEncoding: contentEncoding
+    ContentEncoding: contentEncoding,
+    CacheControl: 'max-age=300'
   });
 
   await s3Client.send(putObjectCommand);
