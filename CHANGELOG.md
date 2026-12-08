@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.8.0 2026-12-08
+
+- **Feature** Email the error when a scheduled run fails
+- **Bug Fix** Fail the run instead of publishing 0 lectures when a course page
+  has no curriculum
+- **Bug Fix** Cache the generated site files for 5 minutes so updates appear
+  promptly
+- **Bug Fix** Keep lectures with duplicate titles when matching shared content
+- **Bug Fix** Parse h:mm:ss lecture durations
+- **Bug Fix** Only enable debug output when DEBUG is "true"
+- **Chore** Deploy with SAM and remove the converted CloudFormation template
+- **Chore** Bundle config files and templates with the Lambda instead of reading
+  them from S3
+- **Chore** Remove the unused chart module and the node-fetch and
+  signature-v4-crt dependencies
+- **Chore** Upgrade eta, AWS SDK, jsdom, ESLint and Prettier, and move to
+  Node.js 24
+
 ## 2.7.0 2026-12-08
 
 - **Bug Fix** Support Teachable's new `curriculum_v2` sales page layout
