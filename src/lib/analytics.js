@@ -144,7 +144,7 @@ const initializeConfiguration = async () => {
   }
 
   return {
-    forcedMatches: forcedMatches,
+    forcedMatches,
     fuzzySetInvalidMatches: JSON.parse(readFile('config_files/fuzzyset_invalid_matches.json')),
     skippedMatches: JSON.parse(readFile('config_files/skipped_matches.json'))
   };

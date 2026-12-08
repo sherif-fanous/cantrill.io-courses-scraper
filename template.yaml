@@ -59,7 +59,7 @@ Resources:
       Role: !ImportValue
         "Fn::Sub": "CantrillCoursesScraperLambdaFunctionRoleArn${Environment}"
       MemorySize: 1024
-      Runtime: nodejs22.x
+      Runtime: nodejs24.x
       Timeout: 60
 
   CantrillCoursesScraperLambdaFunctionEventInvokeConfig:

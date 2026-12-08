@@ -2,7 +2,7 @@ const fs = require('fs');
 const util = require('util');
 const zlib = require('zlib');
 
-const Eta = require('eta');
+const { Eta } = require('eta');
 
 const { analyzeCourses } = require('./lib/analytics');
 const { readFile } = require('./lib/files');
@@ -13,7 +13,7 @@ const { version } = require('./package.json');
 
 const DEBUG = process.env.DEBUG || false;
 
-Eta.configure({ autoTrim: false });
+const eta = new Eta({ autoTrim: false });
 
 const processCourses = async (courses) => {
   console.log('Scraping courses');
@@ -52,7 +52,7 @@ const renderGzipTemplates = async (templates, templateData) => {
   for (const templateKey of Object.keys(templates)) {
     const template = templates[templateKey];
 
-    template.renderedTemplate = Eta.render(readFile(template.etaTemplate), templateData);
+    template.renderedTemplate = eta.renderString(readFile(template.etaTemplate), templateData);
     template.gzippedRenderedTemplate = await util.promisify(zlib.gzip)(template.renderedTemplate);
 
     if (DEBUG) {
@@ -67,7 +67,7 @@ exports.lambdaHandler = async () => {
   const templateData = {
     lastUpdateDateTimeUTC: new Date().toUTCString(),
     courses: JSON.parse(readFile('config_files/courses.json')),
-    version: version
+    version
   };
 
   await processCourses(templateData.courses);

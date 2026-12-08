@@ -1,21 +1,16 @@
 {
   "author": "Sherif Fanous",
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.279.0",
-    "eta": "^1.14.2",
+    "@aws-sdk/client-s3": "^3.1186.0",
+    "eta": "^4.6.1",
     "fuzzyset": "^1.0.7",
-    "jsdom": "^16.6.0"
+    "jsdom": "^26.1.0"
   },
   "description": "Scrapes Adrian Cantrill's (cantrill.io) AWS courses and uploads the output to an S3 bucket hosting a static website",
   "devDependencies": {
-    "eslint": "^7.32.0",
-    "eslint-config-prettier": "^8.6.0",
-    "eslint-config-semistandard": "^16.0.0",
-    "eslint-config-standard": "^16.0.3",
-    "eslint-plugin-import": "^2.27.5",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^5.2.0",
-    "prettier": "^2.8.4"
+    "eslint": "^10.16.0",
+    "neostandard": "^0.14.2",
+    "prettier": "^3.10.2"
   },
   "keywords": [],
   "license": "MIT",
