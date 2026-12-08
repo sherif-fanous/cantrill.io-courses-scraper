@@ -45,7 +45,7 @@ Resources:
       Role:
         Fn::ImportValue:
           Fn::Sub: CantrillCoursesScraperLambdaFunctionRoleArn${Environment}
-      Runtime: nodejs14.x
+      Runtime: nodejs22.x
       Tags:
         - Key: lambda:createdBy
           Value: SAM
