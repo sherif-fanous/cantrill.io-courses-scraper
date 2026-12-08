@@ -2,7 +2,20 @@ const { JSDOM } = require('jsdom');
 
 const { secondsToHHMMSS } = require('./helpers/time-format.js');
 
-const extractLectureTitleWithDuration = (sectionItemTextContent) => {
+const extractLectureTitleWithDuration = (sectionItemLi) => {
+  const lectureName = sectionItemLi.querySelector('.block__curriculum__section__list__item__lecture-name');
+
+  if (lectureName) {
+    const lectureDuration = sectionItemLi.querySelector('.block__curriculum__section__list__item__lecture-duration');
+
+    return [lectureName.textContent, lectureDuration ? lectureDuration.textContent : '']
+      .map((token) => token.replace(/\s+/g, ' ').trim())
+      .filter((token) => token)
+      .join(' ')
+      .replace(/\[email\s+protected\]*/, 'Lambda@Edge');
+  }
+
+  const sectionItemTextContent = sectionItemLi.textContent.trim();
   const nonEmptyTokens = [];
 
   for (const sectionItemTextContentToken of sectionItemTextContent.split('\n')) {
@@ -42,7 +55,7 @@ exports.scrapeCourse = async (course) => {
   const courseLectures = {};
 
   const dom = await JSDOM.fromURL(course.url);
-  const sectionDivs = Array.from(dom.window.document.querySelectorAll('.course-section'));
+  const sectionDivs = Array.from(dom.window.document.querySelectorAll('.course-section, .block__curriculum__section'));
 
   sectionDivs.forEach((sectionDiv) => {
     let sectionTheoryCount = 0;
@@ -51,8 +64,10 @@ exports.scrapeCourse = async (course) => {
     let sectionDemoDurationSeconds = 0;
 
     const sectionLectures = [];
-    const sectionTitle = extractSectionTitle(sectionDiv.querySelector('.section-title').textContent.trim());
-    const sectionItemLis = sectionDiv.querySelectorAll('.section-item');
+    const sectionTitle = extractSectionTitle(
+      sectionDiv.querySelector('.section-title, .block__curriculum__section__title').textContent.trim()
+    );
+    const sectionItemLis = sectionDiv.querySelectorAll('.section-item, .block__curriculum__section__list__item');
 
     sectionItemLis.forEach((sectionItemLi) => {
       let isVideoLecture = true;
@@ -62,7 +77,7 @@ exports.scrapeCourse = async (course) => {
       let isTheoryLecture = true;
       let lectureDurationSeconds = 0;
 
-      const lectureTitleWithDuration = extractLectureTitleWithDuration(sectionItemLi.textContent.trim());
+      const lectureTitleWithDuration = extractLectureTitleWithDuration(sectionItemLi);
       const durationMatch = lectureTitleWithDuration.match(/(\d+):(\d+)/);
 
       if (durationMatch !== null) {
