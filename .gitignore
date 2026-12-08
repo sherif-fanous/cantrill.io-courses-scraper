@@ -1,3 +1,4 @@
 .DS_Store
 .aws-sam/
+.deploy.env
 cantrill.io-courses-scraper.code-workspace
