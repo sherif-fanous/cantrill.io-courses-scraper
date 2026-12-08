@@ -1,22 +1,22 @@
 {
   "associate": [
     {
-      "code": "dva-c02",
+      "code": "dva-c03",
       "color": "#2c77ea",
       "title": "AWS Certified Developer - Associate",
-      "url": "https://learn.cantrill.io/p/aws-certified-developer-associate"
+      "url": "https://learn.cantrill.io/p/aws-certified-developer-associate-dva-c03"
     },
     {
       "code": "saa-c03",
       "color": "#2c77ea",
       "title": "AWS Certified Solutions Architect - Associate",
-      "url": "https://learn.cantrill.io/p/aws-certified-solutions-architect-associate-saa-c03"
+      "url": "https://learn.cantrill.io/p/aws-certified-solutions-architect-associate-saa-c031"
     },
     {
-      "code": "soa-c02",
+      "code": "soa-c03",
       "color": "#2c77ea",
-      "title": "AWS Certified SysOps Administrator - Associate",
-      "url": "https://learn.cantrill.io/p/aws-certified-sysops-administrator-associate"
+      "title": "AWS Certified CloudOps Engineer - Associate",
+      "url": "https://learn.cantrill.io/p/aws-certified-cloudops-engineer-associate"
     }
   ],
   "professional": [
