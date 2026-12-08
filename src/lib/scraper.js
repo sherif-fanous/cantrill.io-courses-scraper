@@ -141,15 +141,20 @@ exports.scrapeCourse = async (course) => {
 
       sectionLectures.push(lecture);
 
-      courseLectures[
-        `${isTheoryLecture ? '[theory]' : '[demo]'}: ${lecture.titleWithDuration
-          .replace(/\[.*?\]/gi, '')
-          .replace(/\s+/gi, ' ')
-          .replace(/^\s+-/, '')
-          .replace(/\(\d+:\d+\)$/, '')
-          .toLowerCase()
-          .trim()}`
-      ] = lecture;
+      const lectureKey = `${isTheoryLecture ? '[theory]' : '[demo]'}: ${lecture.titleWithDuration
+        .replace(/\[.*?\]/gi, '')
+        .replace(/\s+/gi, ' ')
+        .replace(/^\s+-/, '')
+        .replace(/\(\d+:\d+\)$/, '')
+        .toLowerCase()
+        .trim()}`;
+      let uniqueLectureKey = lectureKey;
+
+      for (let i = 2; uniqueLectureKey in courseLectures; i++) {
+        uniqueLectureKey = `${lectureKey} #${i}`;
+      }
+
+      courseLectures[uniqueLectureKey] = lecture;
     });
 
     courseSections.push({

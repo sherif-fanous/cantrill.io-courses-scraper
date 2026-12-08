@@ -48,6 +48,10 @@ const analyzeCourseSharedContent = (course, otherCourses, configuration) => {
               }
             }
           }
+
+          if (!validFuzzyMatchFound) {
+            otherLecture = null;
+          }
         }
 
         if (lecture !== null && otherLecture !== null) {
