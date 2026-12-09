@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "ignoreTests": true,
+  "packageRules": [
+    {
+      "automerge": true,
+      "groupName": "minor and patch dependencies",
+      "matchUpdateTypes": ["minor", "patch"]
+    }
+  ],
+  "schedule": ["before 6am on monday"],
+  "timezone": "America/Toronto"
+}
