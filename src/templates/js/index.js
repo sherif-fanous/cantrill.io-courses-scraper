@@ -49,7 +49,7 @@ const determineGenerateChartButtonState = () => {
     _.intersection(sourceCoursesCodes, [targetCourseCode]).length === 0
   ) {
     $('#generateChartButton').removeClass('w3-disabled');
-    $('#generateChartButton').on('click', drawChart);
+    $('#generateChartButton').off('click').on('click', drawChart);
   } else {
     $('#generateChartButton').addClass('w3-disabled');
     $('#generateChartButton').off('click');
@@ -66,7 +66,7 @@ const determineGenerateStudyGuideButtonState = () => {
     _.intersection(targetCoursesCodes, [sourceCourseCode]).length === 0
   ) {
     $('#generateStudyGuideButton').removeClass('w3-disabled');
-    $('#generateStudyGuideButton').on('click', generateStudyGuideTemplate);
+    $('#generateStudyGuideButton').off('click').on('click', generateStudyGuideTemplate);
   } else {
     $('#generateStudyGuideButton').addClass('w3-disabled');
     $('#generateStudyGuideButton').off('click');
@@ -323,15 +323,9 @@ const generateVennDiagramData = () => {
    */
   vennDiagramData.push(
     (() => {
-      const intersectionLectures = [];
-
-      Object.keys(sourceLectures).forEach((sourceCourseCode) => {
-        sourceLectures[sourceCourseCode].forEach((sourceLecture) => {
-          if (targetCourseCode in sourceLecture.sharedWith && sourceLecture.sharedWith[targetCourseCode]) {
-            intersectionLectures.push(sourceLecture);
-          }
-        });
-      });
+      const intersectionLectures = courses[targetCourseCode].sections
+        .flatMap((section) => section.lectures)
+        .filter((lecture) => _.intersection(Object.keys(lecture.sharedWith), sourceCoursesCodes).length !== 0);
 
       const intersectionLectureDuration = {
         total: { seconds: 0, hhmmss: '' },
