@@ -16,7 +16,7 @@ The solution is currently deployed and can be viewed by visting
 
 ## Architecture
 
-![Architecture](https://i.imgur.com/B0svvCd.png)
+![Architecture](docs/architecture.png)
 
 ## Deployment
 
