@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.10.0 2026-12-08
+
+- **Bug Fix** Make the chart's shared content match the study guide (#4)
+- **Bug Fix** Download the study guide once per click (#4)
+- **Chore** Replace jsdom with node-html-parser
+- **Chore** Configure Renovate, automerging minor and patch updates
+- **Docs** Replace the architecture diagram
+
 ## 2.9.0 2026-12-08
 
 - **Feature** Smarter fuzzy matching: compare titles without tags, punctuation

@@ -40,5 +40,5 @@
     "review-matches": "node scripts/review-matches.js"
   },
   "type": "commonjs",
-  "version": "2.9.0"
+  "version": "2.10.0"
 }
