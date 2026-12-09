@@ -1,4 +1,4 @@
-const { JSDOM } = require('jsdom');
+const { parse } = require('node-html-parser');
 
 const { secondsToHHMMSS } = require('./helpers/time-format.js');
 
@@ -54,11 +54,17 @@ exports.scrapeCourse = async (course) => {
   const courseSections = [];
   const courseLectures = {};
 
-  const dom = await JSDOM.fromURL(course.url);
-  const sectionDivs = Array.from(dom.window.document.querySelectorAll('.course-section, .block__curriculum__section'));
+  const response = await fetch(course.url);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} for ${course.code} at ${course.url}`);
+  }
+
+  const document = parse(await response.text());
+  const sectionDivs = document.querySelectorAll('.course-section, .block__curriculum__section');
 
   if (sectionDivs.length === 0) {
-    throw new Error(`No curriculum found for ${course.code} at ${course.url} (landed on ${dom.window.location.href})`);
+    throw new Error(`No curriculum found for ${course.code} at ${course.url} (landed on ${response.url})`);
   }
 
   sectionDivs.forEach((sectionDiv) => {

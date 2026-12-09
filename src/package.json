@@ -4,7 +4,7 @@
     "@aws-sdk/client-s3": "^3.1186.0",
     "eta": "^4.6.1",
     "fuzzyset": "^1.0.7",
-    "jsdom": "^26.1.0"
+    "node-html-parser": "^9.0.16"
   },
   "description": "Scrapes Adrian Cantrill's (cantrill.io) AWS courses and uploads the output to an S3 bucket hosting a static website",
   "devDependencies": {
